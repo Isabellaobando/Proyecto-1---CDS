@@ -121,6 +121,11 @@ public abstract class Torneo implements java.io.Serializable {
 		}
 	}
 
+	public List<EncuentroTorneo> getEncuentros()
+	{
+		return new ArrayList<>(encuentros);
+	}
+
 	public void registrarEncuentro(EncuentroTorneo encuentro)
 	{
 		if (estado.equals(EN_CURSO) && encuentro != null)

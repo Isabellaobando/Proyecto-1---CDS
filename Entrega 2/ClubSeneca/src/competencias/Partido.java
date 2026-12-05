@@ -19,9 +19,11 @@ public class Partido implements java.io.Serializable {
     private int marcadorLocal;
     private int marcadorVisitante;
     private List<Estadisticas> estadisticas;
+    private List<ParticipacionEnPartido> participaciones;
 
     public Partido() {
         estadisticas = new ArrayList<Estadisticas>();
+        participaciones = new ArrayList<ParticipacionEnPartido>();
     }
 
     public Partido(Date fecha, String hora, String estado,
@@ -32,6 +34,17 @@ public class Partido implements java.io.Serializable {
         this.equipoLocal = equipoLocal;
         this.equipoVisitante = equipoVisitante;
         estadisticas = new ArrayList<Estadisticas>();
+        participaciones = new ArrayList<ParticipacionEnPartido>();
+    }
+
+    public void agregarParticipacion(ParticipacionEnPartido participacion) {
+        if (participacion != null && participacion.getJugador() != null) {
+            participaciones.add(participacion);
+        }
+    }
+
+    public List<ParticipacionEnPartido> getParticipaciones() {
+        return new ArrayList<ParticipacionEnPartido>(participaciones);
     }
 
     public Date getFecha() {

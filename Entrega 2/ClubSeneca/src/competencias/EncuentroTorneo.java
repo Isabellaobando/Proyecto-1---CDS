@@ -33,6 +33,21 @@ public class EncuentroTorneo implements java.io.Serializable {
 		this.ganador = ganador;
 	}
 
+	public Participante getParticipanteA()
+	{
+		return participanteA;
+	}
+
+	public Participante getParticipanteB()
+	{
+		return participanteB;
+	}
+
+	public Date getFecha()
+	{
+		return fecha;
+	}
+
 	public Participante getGanador()
 	{
 		return ganador;
